@@ -1,0 +1,218 @@
+# TLSNotary main vs v0.1.0-beta.1 — benchmark results & change summary
+
+- **Machine:** AWS `c8i.xlarge` (4 vCPU / 7.6 GiB), Debian 13, us-east-1
+- **Old tag:** `v0.1.0-beta.1` (`40a069565a2eaecbb5e691dbc634be20e8498daf`)
+- **New branch:** `main` (`705f375`, chore(wasm): upgrade wasm-tracing to 2.1.0)
+- **Configs:** `main` bench configs (default, bandwidth, latency, download)
+- **Samples:** 10 measured + 3 warmups per point (`--samples 10 --samples-override`)
+- **Modes:** MPC and proxy; **TLS 1.2** and **TLS 1.3** for main (old tag supports TLS 1.2 only)
+- **Defaults:** MPC deferred decryption = true, mpc-network = latency; proxy app latency = 50 ms
+- **Values:** mean ± sample SD in seconds; Δ = `(main − beta1) / beta1`, negative = faster
+
+## Default scenarios — main TLS 1.2 vs beta1
+
+### MPC — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 13.42 s | 12.63 s | -5.9% |
+| fiber | 3.50 s | 3.28 s | -6.3% |
+| mobile_5g | 9.69 s | 9.10 s | -6.1% |
+
+### MPC — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 14.57 s | 13.56 s | -7.0% |
+| fiber | 4.54 s | 4.14 s | -8.8% |
+| mobile_5g | 10.81 s | 10.02 s | -7.4% |
+
+### Proxy — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 1.42 s | 1.34 s | -5.4% |
+| fiber | 0.94 s | 0.88 s | -7.4% |
+| mobile_5g | 1.40 s | 1.31 s | -6.2% |
+
+### Proxy — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 2.13 s | 2.08 s | -2.3% |
+| fiber | 1.67 s | 1.61 s | -4.0% |
+| mobile_5g | 2.12 s | 2.02 s | -4.4% |
+
+## Default scenarios — main TLS 1.3 vs main TLS 1.2 (reference; beta1 has no TLS 1.3)
+
+### MPC — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 12.63 s | 14.27 s | +13.0% |
+| fiber | 3.28 s | 3.48 s | +6.1% |
+| mobile_5g | 9.10 s | 10.07 s | +10.7% |
+
+### MPC — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 13.56 s | 15.06 s | +11.1% |
+| fiber | 4.14 s | 4.26 s | +2.8% |
+| mobile_5g | 10.02 s | 10.83 s | +8.2% |
+
+### PROXY — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 1.34 s | 1.27 s | -5.3% |
+| fiber | 0.88 s | 0.81 s | -7.3% |
+| mobile_5g | 1.31 s | 1.23 s | -6.2% |
+
+### PROXY — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| cable | 2.08 s | 1.97 s | -5.4% |
+| fiber | 1.61 s | 1.48 s | -8.2% |
+| mobile_5g | 2.02 s | 1.89 s | -6.7% |
+
+## Full sweep comparisons — main TLS 1.2 vs beta1
+
+### Mpc — bandwidth sweep — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 5 Mbps | 50.84 s | 48.07 s | -5.4% |
+| 10 Mbps | 25.99 s | 24.55 s | -5.5% |
+| 20 Mbps | 13.63 s | 12.81 s | -6.0% |
+| 50 Mbps | 6.31 s | 5.90 s | -6.5% |
+| 100 Mbps | 3.88 s | 3.61 s | -7.0% |
+| 250 Mbps | 2.52 s | 2.28 s | -9.4% |
+| 500 Mbps | 2.12 s | 1.85 s | -12.6% |
+| 1000 Mbps | 1.97 s | 1.67 s | -15.4% |
+
+### Mpc — bandwidth sweep — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 5 Mbps | 51.93 s | 48.98 s | -5.7% |
+| 10 Mbps | 27.09 s | 25.48 s | -6.0% |
+| 20 Mbps | 14.72 s | 13.73 s | -6.7% |
+| 50 Mbps | 7.35 s | 6.78 s | -7.8% |
+| 100 Mbps | 4.95 s | 4.49 s | -9.5% |
+| 250 Mbps | 3.67 s | 3.14 s | -14.5% |
+| 500 Mbps | 3.39 s | 2.73 s | -19.4% |
+| 1000 Mbps | 3.35 s | 2.70 s | -19.4% |
+
+### Mpc — latency sweep — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 10 ms | 3.30 s | 3.10 s | -6.1% |
+| 25 ms | 3.88 s | 3.65 s | -5.9% |
+| 50 ms | 4.86 s | 4.51 s | -7.3% |
+| 100 ms | 7.22 s | 6.39 s | -11.5% |
+| 200 ms | 12.13 s | 10.20 s | -15.9% |
+
+### Mpc — latency sweep — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 10 ms | 4.37 s | 3.99 s | -8.6% |
+| 25 ms | 4.97 s | 4.53 s | -8.8% |
+| 50 ms | 6.19 s | 5.44 s | -12.1% |
+| 100 ms | 8.77 s | 7.35 s | -16.2% |
+| 200 ms | 14.72 s | 11.49 s | -21.9% |
+
+### Mpc — download sweep — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 1 KB | 3.84 s | 3.55 s | -7.6% |
+| 2 KB | 3.87 s | 3.63 s | -6.3% |
+| 5 KB | 4.03 s | 3.79 s | -5.9% |
+| 10 KB | 4.32 s | 4.09 s | -5.2% |
+| 20 KB | 5.08 s | 4.84 s | -4.8% |
+| 50 KB | 6.49 s | 6.23 s | -4.0% |
+| 100 KB | 9.74 s | 8.85 s | -9.2% |
+
+### Mpc — download sweep — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 1 KB | 4.94 s | 4.25 s | -14.1% |
+| 2 KB | 5.00 s | 4.54 s | -9.1% |
+| 5 KB | 5.52 s | 5.09 s | -7.7% |
+| 10 KB | 6.66 s | 6.15 s | -7.7% |
+| 20 KB | 9.25 s | 8.76 s | -5.4% |
+| 50 KB | 12.97 s | 12.22 s | -5.7% |
+| 100 KB | 22.22 s | 19.33 s | -13.0% |
+
+### Proxy — bandwidth sweep — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 5 Mbps | 3.44 s | 3.36 s | -2.3% |
+| 10 Mbps | 2.12 s | 2.03 s | -3.9% |
+| 20 Mbps | 1.51 s | 1.42 s | -5.6% |
+| 50 Mbps | 1.22 s | 1.16 s | -4.8% |
+| 100 Mbps | 1.16 s | 1.09 s | -6.4% |
+| 250 Mbps | 1.17 s | 1.09 s | -7.1% |
+| 500 Mbps | 1.16 s | 1.08 s | -7.1% |
+| 1000 Mbps | 1.16 s | 1.06 s | -8.1% |
+
+### Proxy — bandwidth sweep — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 5 Mbps | 4.22 s | 4.08 s | -3.3% |
+| 10 Mbps | 2.90 s | 2.76 s | -5.0% |
+| 20 Mbps | 2.21 s | 2.14 s | -3.0% |
+| 50 Mbps | 1.96 s | 1.87 s | -4.4% |
+| 100 Mbps | 1.87 s | 1.84 s | -1.2% |
+| 250 Mbps | 1.86 s | 1.85 s | -0.2% |
+| 500 Mbps | 1.87 s | 1.83 s | -2.3% |
+| 1000 Mbps | 1.86 s | 1.80 s | -2.8% |
+
+### Proxy — latency sweep — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 10 ms | 0.84 s | 0.76 s | -9.0% |
+| 25 ms | 1.18 s | 1.07 s | -9.3% |
+| 50 ms | 1.61 s | 1.47 s | -8.9% |
+| 100 ms | 2.67 s | 2.49 s | -6.9% |
+| 200 ms | 4.95 s | 4.55 s | -7.9% |
+
+### Proxy — latency sweep — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 10 ms | 1.59 s | 1.51 s | -5.2% |
+| 25 ms | 1.87 s | 1.84 s | -1.4% |
+| 50 ms | 2.31 s | 2.24 s | -3.0% |
+| 100 ms | 3.36 s | 2.95 s | -12.0% |
+| 200 ms | 5.66 s | 4.96 s | -12.4% |
+
+### Proxy — download sweep — native
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 1 KB | 1.09 s | 1.00 s | -8.3% |
+| 2 KB | 1.17 s | 1.08 s | -7.3% |
+| 5 KB | 1.41 s | 1.15 s | -18.7% |
+| 10 KB | 1.55 s | 1.43 s | -7.6% |
+| 20 KB | 2.17 s | 1.85 s | -15.0% |
+| 50 KB | 3.61 s | 3.28 s | -9.1% |
+| 100 KB | 6.73 s | 5.80 s | -13.8% |
+
+### Proxy — download sweep — browser (WASM)
+| Point | Baseline | Candidate | Δ |
+|---|---:|---:|---:|
+| 1 KB | 1.53 s | 1.38 s | -9.7% |
+| 2 KB | 1.85 s | 1.75 s | -5.3% |
+| 5 KB | 2.83 s | 1.91 s | -32.6% |
+| 10 KB | 3.21 s | 2.93 s | -8.8% |
+| 20 KB | 5.29 s | 4.18 s | -20.9% |
+| 50 KB | 9.52 s | 8.71 s | -8.5% |
+| 100 KB | 18.40 s | 15.60 s | -15.2% |
+
+## Traffic (default scenarios, mean MB per run)
+
+| Suite | Uploaded | Downloaded | Total |
+|---|---:|---:|---:|
+| beta1 MPC native | 29.48 | 0.60 | 30.08 |
+| main TLS 1.2 MPC native | 27.95 | 0.60 | 28.55 |
+| main TLS 1.3 MPC native | 32.38 | 0.59 | 32.97 |
+| beta1 proxy native | 1.46 | 0.35 | 1.81 |
+| main TLS 1.2 proxy native | 1.44 | 0.35 | 1.79 |
+| main TLS 1.3 proxy native | 1.46 | 0.35 | 1.81 |
+
+## Notes
+
+- Old-tag harness compatibility tweaks: copied main bench configs; matched main netns ARP-flux sysctls; switched `ws_stream_wasm` from unavailable git fork to published `0.8.0` (same as main); skipped redundant `cargo install wasm-pack`. See `harness/beta1-adjustments.patch`.
+- Old-tag proxy runs used configs with `proxy = true` added to each group (old CLI has no `--mode` override); main runs used `--mode mpc|proxy` and `--tls-version 1.2|1.3`.
+- TLS 1.3 is only available on main; beta1 has no TLS 1.3 baseline.
+- Full per-suite tables with SD/preprocess/online/traffic: `summary-*.txt` in this directory.

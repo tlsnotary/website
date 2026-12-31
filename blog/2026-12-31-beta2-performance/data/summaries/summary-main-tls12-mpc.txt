@@ -1,0 +1,72 @@
+# main TLS 1.2 MPC — all sweeps
+
+## default / native — tls12_mpc_default_main_native.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+cable              20    20  1024   2048     12.63 ± 0.00       11.33     1.13    28.55
+mobile_5g          30    30  1024   2048      9.10 ± 0.01        7.71     1.22    28.55
+fiber              15   100  1024   2048      3.28 ± 0.01        2.39     0.76    28.55
+
+## default / browser — tls12_mpc_default_main_browser.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+cable              20    20  1024   2048     13.56 ± 0.05       11.51     1.61    28.55
+mobile_5g          30    30  1024   2048     10.02 ± 0.05        7.85     1.73    28.55
+fiber              15   100  1024   2048      4.14 ± 0.05        2.53     1.22    28.55
+
+## bandwidth / native — tls12_mpc_bandwidth_main_native.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+bandwidth_sweep    25     5  1024   2048     48.07 ± 0.00       45.10     2.64    28.55
+bandwidth_sweep    25    10  1024   2048     24.55 ± 0.10       22.62     1.71    28.55
+bandwidth_sweep    25    20  1024   2048     12.81 ± 0.01       11.38     1.26    28.55
+bandwidth_sweep    25    50  1024   2048      5.90 ± 0.02        4.71     1.04    28.55
+bandwidth_sweep    25   100  1024   2048      3.61 ± 0.01        2.50     0.97    28.55
+bandwidth_sweep    25   250  1024   2048      2.28 ± 0.01        1.18     0.96    28.55
+bandwidth_sweep    25   500  1024   2048      1.85 ± 0.02        0.75     0.96    28.55
+bandwidth_sweep    25  1000  1024   2048      1.67 ± 0.02        0.57     0.97    28.55
+
+## bandwidth / browser — tls12_mpc_bandwidth_main_browser.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+bandwidth_sweep    25     5  1024   2048     48.98 ± 0.06       45.32     3.05    28.55
+bandwidth_sweep    25    10  1024   2048     25.48 ± 0.05       22.79     2.18    28.55
+bandwidth_sweep    25    20  1024   2048     13.73 ± 0.03       11.55     1.74    28.55
+bandwidth_sweep    25    50  1024   2048      6.78 ± 0.04        4.85     1.52    28.55
+bandwidth_sweep    25   100  1024   2048      4.49 ± 0.04        2.63     1.45    28.55
+bandwidth_sweep    25   250  1024   2048      3.14 ± 0.03        1.29     1.44    28.55
+bandwidth_sweep    25   500  1024   2048      2.73 ± 0.03        0.89     1.42    28.55
+bandwidth_sweep    25  1000  1024   2048      2.70 ± 0.04        0.85     1.44    28.55
+
+## latency / native — tls12_mpc_latency_main_native.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+latency_sweep      10   100  1024   2048      3.10 ± 0.02        2.33     0.65    28.55
+latency_sweep      25   100  1024   2048      3.65 ± 0.01        2.52     0.98    28.55
+latency_sweep      50   100  1024   2048      4.51 ± 0.04        2.83     1.48    28.55
+latency_sweep     100   100  1024   2048      6.39 ± 0.09        3.58     2.53    28.55
+latency_sweep     200   100  1024   2048     10.20 ± 0.27        5.11     4.62    28.55
+
+## latency / browser — tls12_mpc_latency_main_browser.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+latency_sweep      10   100  1024   2048      3.99 ± 0.06        2.50     1.09    28.55
+latency_sweep      25   100  1024   2048      4.53 ± 0.05        2.62     1.47    28.55
+latency_sweep      50   100  1024   2048      5.44 ± 0.04        2.85     2.09    28.55
+latency_sweep     100   100  1024   2048      7.35 ± 0.10        3.40     3.31    28.55
+latency_sweep     200   100  1024   2048     11.49 ± 0.30        4.67     5.87    28.55
+
+## download / native — tls12_mpc_download_main_native.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+download_sweep     25   100  1024   1024      3.55 ± 0.02        2.51     0.98    28.36
+download_sweep     25   100  1024   2048      3.63 ± 0.02        2.50     0.98    28.55
+download_sweep     25   100  1024   5120      3.79 ± 0.01        2.51     0.99    28.77
+download_sweep     25   100  1024  10240      4.09 ± 0.02        2.50     0.98    29.12
+download_sweep     25   100  1024  20480      4.84 ± 0.02        2.50     1.04    29.75
+download_sweep     25   100  1024  51200      6.23 ± 0.04        2.49     1.09    31.60
+download_sweep     25   100  1024 102400      8.85 ± 0.03        2.49     1.15    34.61
+
+## download / browser — tls12_mpc_download_main_browser.csv
+group             lat    bw    up   down       total_s(mean±sd)    pre_s    onl_s   tot_MB
+download_sweep     25   100  1024   1024      4.25 ± 0.03        2.63     1.47    28.36
+download_sweep     25   100  1024   2048      4.54 ± 0.03        2.64     1.47    28.55
+download_sweep     25   100  1024   5120      5.09 ± 0.03        2.64     1.50    28.77
+download_sweep     25   100  1024  10240      6.15 ± 0.04        2.64     1.46    29.12
+download_sweep     25   100  1024  20480      8.76 ± 0.04        2.63     1.51    29.75
+download_sweep     25   100  1024  51200     12.22 ± 0.08        2.63     1.54    31.60
+download_sweep     25   100  1024 102400     19.33 ± 0.08        2.64     1.54    34.60
+
